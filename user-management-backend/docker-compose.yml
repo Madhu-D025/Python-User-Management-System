@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_APP=app.main:app
+      - FLASK_ENV=development
+      - DATABASE_URL=mssql+pyodbc://sa:YourStrongPassword123!@db/master?driver=ODBC+Driver+17+for+SQL+Server
+      - JWT_SECRET_KEY=super-secret-jwt-key-change-me
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YourStrongPassword123!
